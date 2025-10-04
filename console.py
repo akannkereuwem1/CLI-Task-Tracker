@@ -7,17 +7,17 @@ from models import storage
 states = ['not-done', 'done', 'in-progress']
 
 class TaskCLI(cmd.Cmd):
-    prompt = 'task-cli'
+    prompt = 'task-cli '
     file = 'task.json'
 
     def do_greet(self, args):
         """Print a greeting message"""
         print("Hello there, I am your task  tracker\n")
 
-    def do_EOF(self):
+    def do_EOF(self, args):
         """Exits the console application"""
         storage.save()
-        print("Exiting the console")
+        print("\nExiting the console")
         return True
     
     def do_add(self, args):
@@ -28,9 +28,9 @@ class TaskCLI(cmd.Cmd):
             new_task = Task(description=desc)
             storage.new(new_task)
             storage.save()
-            print(f"Task savd with id: {new_task.id}")
+            print(f"Task saved with id: {new_task.id}\n")
         else:
-            print("Usage: add <task description>")
+            print("Usage: add <task description>\n")
 
     def do_list(self, args):
         """list tasks"""
@@ -58,23 +58,23 @@ class TaskCLI(cmd.Cmd):
         args = args.split()
 
         if len(args) < 2:
-            print("Usage: mark <id> <new status>")
+            print("Usage: mark <id> <new status> \n")
 
         task_id = int(args[0])
         new_status = args[1].lower()
 
         if new_status not in states:
             print("Invalid status!", end='')
-            print("status must be: not done, done, or in progress")
+            print("status must be: not done, done, or in progress\n")
 
         tasks = storage.all(id=task_id)
         if tasks:
             task = tasks[task_id]
             task.update(status=new_status)
             storage.save()
-            print(f"Task  {task_id} updated to {new_status}")
+            print(f"Task  {task_id} updated to {new_status}\n")
         else:
-            print(f"No task found with id {task_id}")
+            print(f"No task found with id {task_id}\n")
 
 if __name__ == '__main__':
     TaskCLI().cmdloop()

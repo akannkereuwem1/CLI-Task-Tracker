@@ -47,5 +47,5 @@ class File_storage:
 
     def close(self):
         """calls the reload method"""
-        self.reload()
+        self.load()
 
