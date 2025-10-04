@@ -49,11 +49,11 @@ To use the app:
 
 ## Future Enhancement
 
-- [x] Priority-based task sorting
-- [x] Due date reminders
-- [x] Task categorization
-- [x] Implement user authentication
-- [x] Data persistence - Migrate to a more persistent database
+- [] Priority-based task sorting
+- [] Due date reminders
+- [] Task categorization
+- [] Implement user authentication
+- [] Data persistence - Migrate to a more persistent database
 
 ## Contributing to Task-Tracker
 
